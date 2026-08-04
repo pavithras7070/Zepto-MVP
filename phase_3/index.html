@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zepto AI Shopping Assistant MVP</title>
+    <link rel="stylesheet" href="style.css?v=14">
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="mobile-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="header-location">
+                    <div class="delivery-time">⚡ 6 minutes</div>
+                    <div class="address-text">Work - 4th floor, SLV Associates, Cyberi...</div>
+                </div>
+                <div class="header-profile">
+                    <div class="avatar"></div>
+                </div>
+            </div>
+            
+            <div class="top-pills">
+                <div class="pill active" style="color: var(--primary-purple);">zepto</div>
+                <div class="pill" style="color: #c62828;">Rakhi Store</div>
+                <div class="pill" style="color: #1565c0;">Super Mall.</div>
+                <div class="pill" style="color: #e65100;">cafe</div>
+            </div>
+
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <span class="search-text">Search for "Milk"</span>
+            </div>
+
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            
+            <!-- Browse Section (Home Tab) -->
+            <section class="browse-section" id="home-view">
+                
+                <div class="circular-categories">
+                    <div class="cat-item"><div class="cat-icon">🛍️</div><span>All</span></div>
+                    <div class="cat-item"><div class="cat-icon">🌺</div><span>Aadi Pooja</span></div>
+                    <div class="cat-item"><div class="cat-icon">🥭</div><span>Fresh</span></div>
+                    <div class="cat-item"><div class="cat-icon">🧸</div><span>Toys</span></div>
+                    <div class="cat-item"><div class="cat-icon">🎧</div><span>Electronics</span></div>
+                </div>
+
+                <div class="promo-banners">
+                    <div class="banner banner-fees">
+                        <div class="banner-title">₹0 FEES</div>
+                    </div>
+                    <div class="banner banner-prices">
+                        <div class="banner-title">EVERYDAY LOW PRICES</div>
+                    </div>
+                </div>
+
+                <div class="fresh-zone">
+                    <h2 class="fresh-title">FRESH <span class="fresh-price">@₹5</span></h2>
+                    <p class="fresh-subtitle">Handpicked daily essentials</p>
+                    
+                    <div class="fresh-categories">
+                        <div class="cat-item"><div class="cat-icon" style="background:#b71c1c;color:white;font-weight:bold;font-size:18px;">₹5</div><span>₹5 Zone</span></div>
+                        <div class="cat-item"><div class="cat-icon">🍅</div><span>Veggies</span></div>
+                        <div class="cat-item"><div class="cat-icon">🍊</div><span>Fruits</span></div>
+                        <div class="cat-item"><div class="cat-icon">🍎</div><span>New Launches</span></div>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="product-grid">
+                    <!-- Products will be injected here by app.js -->
+                </div>
+            </section>
+
+            <!-- Cart Section (Cart Tab) -->
+            <section class="cart-section hidden" id="cart-view">
+                
+                <!-- Cart App Bar -->
+                <div class="cart-app-bar">
+                    <button class="back-btn" onclick="switchTab('home')">❮</button>
+                    <div class="cart-address">
+                        <div class="cart-location-title">Work <span class="arrow-down">⌵</span></div>
+                        <div class="cart-location-sub">4th floor, SLV Associates, Cybe... <span class="distance">9.3 km away</span></div>
+                    </div>
+                    <button class="heart-btn">♡</button>
+                </div>
+
+                <!-- Savings Banner -->
+                <div class="savings-banner">
+                    Yay! You <b>saved ₹62</b> on this order ⌵
+                </div>
+
+                <!-- Coupons & Offers -->
+                <div class="cart-card coupons-card">
+                    <div class="coupons-header">
+                        <span class="blue-tag">NEW</span> Apply coupons + payment offers & save more
+                    </div>
+                    <div class="coupons-body">
+                        <h3>Coupons & offers</h3>
+                        
+                        <div class="coupon-item">
+                            <div class="coupon-icon discount-icon">%</div>
+                            <div class="coupon-text">View coupons</div>
+                            <div class="chevron">›</div>
+                        </div>
+                        
+                        <hr class="card-divider">
+                        
+                        <div class="coupon-item">
+                            <div class="coupon-icon amazon-icon">pay</div>
+                            <div class="coupon-text">
+                                <div class="coupon-title">Get Upto ₹50 Cashback on using Amazon Pay</div>
+                                <div class="coupon-sub">Shop for ₹94 more to apply</div>
+                                <div class="view-offers">View all payment offers ›</div>
+                            </div>
+                            <button class="locked-btn">Locked</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Items & Delivery Card -->
+                <div class="cart-card delivery-card">
+                    <div class="delivery-header">
+                        <div class="timer-icon">⏱️</div>
+                        <div class="delivery-text">
+                            <div class="del-title">Delivering in 9 mins</div>
+                            <div class="del-items-count" id="cart-count-text">1 item</div>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-items-container" id="cart-items">
+                        <p class="empty-cart-msg">Your cart is empty. Add items to get started!</p>
+                    </div>
+
+                    <div class="add-more-link" onclick="switchTab('home')">
+                        Forgot something? <span>Add More Items</span>
+                    </div>
+
+                </div>
+
+                <!-- AI Shopping Assistant Widget (Hidden by default) -->
+                <div class="ai-widget-container hidden" id="ai-widget">
+                    <div class="ai-widget-header">
+                        <div class="ai-title-wrap">
+                            <span class="ai-icon">✨</span>
+                            <h3 id="ai-mission-title">Mission AI</h3>
+                        </div>
+                        <button class="dismiss-btn" id="dismiss-ai-btn">Not Relevant</button>
+                    </div>
+                    
+                    <div class="ai-recommendations-scroll" id="ai-recommendations">
+                        <!-- Recommendation cards injected here -->
+                    </div>
+
+                    <button class="primary-btn add-all-btn" id="add-all-btn">
+                        <span>✨ Add All Suggestions</span>
+                    </button>
+                </div>
+
+                <!-- Bill Summary -->
+                <div class="cart-card bill-card">
+                    <div class="bill-header">
+                        <div class="bill-icon">🧾</div>
+                        <h3>Bill Summary</h3>
+                    </div>
+                    <div class="bill-body">
+                        <div class="summary-row">
+                            <span>Item Total</span>
+                            <span id="item-total">₹0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Delivery Fee</span>
+                            <span>₹30</span>
+                        </div>
+                        <div class="free-delivery-text">Free above ₹99 (Unlock by adding ₹94 more)</div>
+                    </div>
+                </div>
+
+                <!-- Eco Checkbox -->
+                <div class="cart-card eco-card">
+                    <input type="checkbox" id="no-bag">
+                    <label for="no-bag">I don't need a bag 🍃</label>
+                    <span class="chevron">›</span>
+                </div>
+
+                <!-- Pad bottom for checkout bar -->
+                <div style="height: 100px;"></div>
+
+                <!-- Sticky Checkout Bar -->
+                <div class="sticky-checkout-bar">
+                    <div class="to-pay">
+                        <div class="to-pay-label">To Pay</div>
+                        <div class="to-pay-amount" id="grand-total">₹0</div>
+                    </div>
+                    <button class="checkout-btn">
+                        Click to Pay <span id="btn-total">₹0</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Floating Toasts & Cart FAB -->
+        <div class="floating-toasts-container" id="floating-cart-container" style="display: none;">
+            <div class="delivery-toast">
+                <div class="toast-icon">🛵</div>
+                <div class="toast-text">
+                    <div class="toast-title">Unlock free delivery</div>
+                    <div class="toast-subtitle">Shop for ₹94 more</div>
+                </div>
+            </div>
+            
+            <div class="floating-cart-btn" onclick="switchTab('cart')">
+                <div class="fc-icon">🛒</div>
+                <div class="fc-text">
+                    <div class="fc-title">Cart</div>
+                    <div class="fc-subtitle"><span id="nav-cart-badge">0</span> item</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
+                <span class="nav-icon" style="background:#ff3366; color:white; width:24px; height:24px; display:flex; justify-content:center; align-items:center; border-radius:6px; font-weight:900; font-size:12px; margin-bottom:4px;">Z</span>
+                <span class="nav-label">Home</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">⊞</span>
+                <span class="nav-label">Categories</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">🛍️</span>
+                <span class="nav-label">Buy Again</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">☕</span>
+                <span class="nav-label">Cafe</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon" style="color: #ffb300; font-weight:900;">B!</span>
+                <span class="nav-label">Bingo!</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Developer Debug Panel (Phase 2) -->
+    <div class="debug-panel">
+        <div class="debug-header">🧠 AI Insights & Feedback Logs</div>
+        <div class="debug-body" id="debug-logs">
+            <div style="color:var(--text-muted);font-size:11px;font-style:italic;">Listening for feedback events...</div>
+        </div>
+    </div>
+
+    <script src="app.js?v=14"></script>
+</body>
+</html>

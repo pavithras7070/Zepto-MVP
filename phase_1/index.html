@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zepto AI Shopping Assistant MVP</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="mobile-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <span class="logo-text">Zepto</span>
+            </div>
+            <div class="header-profile">
+                <div class="avatar"></div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            
+            <!-- Browse Section (To add items to cart) -->
+            <section class="browse-section">
+                <h2>Quick Picks</h2>
+                <div class="product-grid" id="product-grid">
+                    <!-- Products will be injected here by app.js -->
+                </div>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- Cart Section -->
+            <section class="cart-section">
+                <h2>Your Cart (<span id="cart-count">0</span>)</h2>
+                
+                <div class="cart-items-container" id="cart-items">
+                    <p class="empty-cart-msg">Your cart is empty. Add items to get started!</p>
+                </div>
+
+                <!-- AI Shopping Assistant Widget (Hidden by default) -->
+                <div class="ai-widget-container hidden" id="ai-widget">
+                    <div class="ai-widget-header">
+                        <div class="ai-title-wrap">
+                            <span class="ai-icon">✨</span>
+                            <h3 id="ai-mission-title">Mission AI</h3>
+                        </div>
+                        <button class="dismiss-btn" id="dismiss-ai-btn">Not Relevant</button>
+                    </div>
+                    
+                    <div class="ai-recommendations-scroll" id="ai-recommendations">
+                        <!-- Recommendation cards injected here -->
+                    </div>
+
+                    <button class="primary-btn add-all-btn" id="add-all-btn">
+                        <span>✨ Add All Suggestions</span>
+                    </button>
+                </div>
+
+                <!-- Checkout Summary Mock -->
+                <div class="checkout-summary">
+                    <div class="summary-row">
+                        <span>Item Total</span>
+                        <span id="item-total">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery Fee</span>
+                        <span>₹15</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>To Pay</span>
+                        <span id="grand-total">₹15</span>
+                    </div>
+                    <button class="checkout-btn">Proceed to Checkout</button>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
